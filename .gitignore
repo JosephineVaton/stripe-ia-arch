@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Airflow & data
+airflow_data/
+*/data/
+*.log
+
+# ML artifacts
+ml/models/
+mlruns/
+mlflow.db
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets/env
+.env
+*.env

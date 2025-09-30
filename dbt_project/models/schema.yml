@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: transactions
+      - name: fraud_scores
+
+models:
+  - name: fact_transactions
+    description: "Faits des transactions normalisées"
+    tests:
+      - unique:
+          column_name: transaction_id
+      - not_null:
+          column_name: transaction_id
+
+  - name: fact_fraud_alerts
+    description: "Scores de fraude et décision"
+    tests:
+      - not_null:
+          column_name: transaction_id

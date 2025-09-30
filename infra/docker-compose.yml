@@ -1,0 +1,57 @@
+services:
+  airflow:
+    # pour Mac M1/M2, décommente la ligne suivante si souci de compatibilité :
+    # platform: linux/amd64
+    image: apache/airflow:2.8.4
+    container_name: airflow
+    restart: unless-stopped
+    environment:
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - AIRFLOW__CORE__EXECUTOR=SequentialExecutor
+    volumes:
+      - ../airflow/dags:/opt/airflow/dags
+      - airflow_data:/opt/airflow/data
+    ports:
+      - "8080:8080"
+    command: >
+      bash -c "
+      airflow db init &&
+      airflow users create
+        --username admin
+        --password admin
+        --firstname A
+        --lastname B
+        --role Admin
+        --email admin@example.com || true &&
+      airflow webserver & sleep 5 &&
+      airflow scheduler
+      "
+
+  # Décommente si tu veux MLflow (UI sur http://localhost:5000)
+  # mlflow:
+  #   image: ghcr.io/mlflow/mlflow:latest
+  #   container_name: mlflow
+  #   restart: unless-stopped
+  #   command: >
+  #     mlflow server
+  #     --host 0.0.0.0
+  #     --port 5000
+  #     --backend-store-uri sqlite:///mlflow.db
+  #     --default-artifact-root /mlruns
+  #   ports: ["5000:5000"]
+  #   volumes:
+  #     - mlruns:/mlruns
+
+  # Décommente si tu veux Mongo (port 27017)
+  # mongo:
+  #   image: mongo:6
+  #   container_name: mongo
+  #   restart: unless-stopped
+  #   ports: ["27017:27017"]
+  #   volumes:
+  #     - mongo_data:/data/db
+
+volumes:
+  airflow_data:
+  # mlruns:
+  # mongo_data:
